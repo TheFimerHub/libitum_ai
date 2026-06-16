@@ -1,0 +1,45 @@
+{% load static %}
+{% load sass_tags %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{% sass_src 'chat/css/style.scss' %}">
+    <title>Вход — Libitum</title>
+</head>
+<body>
+<header class="header">
+    <div class="header__left"></div>
+    <div class="header__center">
+        <a href="/" class="logo">libitum.ai</a>
+    </div>
+    <div class="header__right"></div>
+</header>
+
+<section class="auth">
+    <form class="auth__card" method="POST" action="">
+        {% csrf_token %}
+        <h1 class="auth__title">Вход</h1>
+
+        {% if error %}
+            <div class="auth__errors">{{ error }}</div>
+        {% endif %}
+
+        <label class="auth__field">
+            <span class="auth__label">Почта</span>
+            <input class="auth__input" type="email" name="email" value="{{ form.email.value|default:'' }}" required>
+            {% for e in form.email.errors %}<span class="auth__error">{{ e }}</span>{% endfor %}
+        </label>
+
+        <label class="auth__field">
+            <span class="auth__label">Пароль</span>
+            <input class="auth__input" type="password" name="password" required>
+            {% for e in form.password.errors %}<span class="auth__error">{{ e }}</span>{% endfor %}
+        </label>
+
+        <button class="auth__submit" type="submit">Войти</button>
+        <p class="auth__alt">Нет аккаунта? <a href="/register/">Регистрация</a></p>
+    </form>
+</section>
+</body>
+</html>

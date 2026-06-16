@@ -1,0 +1,162 @@
+{% load static %}
+{% load sass_tags %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{% sass_src 'chat/css/style.scss' %}">
+    <title>Libitum</title>
+</head>
+<body>
+<header class="header">
+    <div class="header__left">
+        <div class="balance">
+            <div class="balance__value">100</div>
+            <div class="icon-coin"><span>
+                <svg width="24" height="24" 
+                viewBox="0 0 24 24" fill="none" 
+                xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="10" fill="url(#paint0_linear_97_175)" stroke="url(#paint1_linear_97_175)" stroke-width="4"/>
+                    <defs>
+                    <linearGradient id="paint0_linear_97_175" x1="12" y1="0" x2="12" y2="24" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FF9200"/>
+                    <stop offset="1" stop-color="#FFC272"/>
+                    </linearGradient>
+                    <linearGradient id="paint1_linear_97_175" x1="12" y1="0" x2="12" y2="24" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FFC272"/>
+                    <stop offset="1" stop-color="#FF9200"/>
+                    </linearGradient>
+                    </defs>
+                </svg>
+            </span></div>
+        </div>
+    </div>
+    <div class="header__center">
+        <a href="/" class="logo">libitum.ai</a>
+    </div>
+    <div class="header__right">
+        <button class="header__avatar" id="userAvatar" type="button" aria-label="Профиль">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24Z" fill="url(#paint0_linear_245_383)"/>
+                <path d="M24 23.25C34.9425 23.25 38.2803 35.1971 39.2998 42.4902C35.1462 45.931 29.815 48 24 48C18.1847 48 12.8529 45.9313 8.69922 42.4902C9.71868 35.1971 13.0574 23.25 24 23.25Z" fill="white"/>
+                <path d="M24 4.5C28.5563 4.5 32.25 8.19365 32.25 12.75C32.25 17.3063 28.5563 21 24 21C19.4437 21 15.75 17.3063 15.75 12.75C15.75 8.19365 19.4437 4.5 24 4.5Z" fill="white"/>
+                <defs>
+                <linearGradient id="paint0_linear_245_383" x1="24" y1="0" x2="24" y2="48" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFA851"/>
+                <stop offset="0.687877" stop-color="#FFB76F"/>
+                </linearGradient>
+                </defs>
+            </svg>
+        </button>
+    </div>
+</header>
+
+<!-- Всплывающее меню профиля (раскрывается по клику на аватар) -->
+<div class="user-blob" id="userBlob" hidden>
+    <div class="user-blob__head">
+        <div class="user-blob__id">
+            <span class="user-blob__name">{{ name }}</span>
+            <span class="user-blob__plan">Free</span>
+        </div>
+        <span class="user-blob__avatar">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24Z" fill="url(#paint0_linear_245_383)"/>
+            <path d="M24 23.25C34.9425 23.25 38.2803 35.1971 39.2998 42.4902C35.1462 45.931 29.815 48 24 48C18.1847 48 12.8529 45.9313 8.69922 42.4902C9.71868 35.1971 13.0574 23.25 24 23.25Z" fill="white"/>
+            <path d="M24 4.5C28.5563 4.5 32.25 8.19365 32.25 12.75C32.25 17.3063 28.5563 21 24 21C19.4437 21 15.75 17.3063 15.75 12.75C15.75 8.19365 19.4437 4.5 24 4.5Z" fill="white"/>
+            <defs>
+            <linearGradient id="paint0_linear_245_383" x1="24" y1="0" x2="24" y2="48" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#FFA851"/>
+            <stop offset="0.687877" stop-color="#FFB76F"/>
+            </linearGradient>
+            </defs>
+        </svg>
+        </span>
+    </div>
+    <nav class="user-blob__menu">
+        <button class="user-blob__item" type="button">
+            <svg class="user-blob__icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="10" cy="6.5" r="3.3" stroke="#575450" stroke-width="1.4"/>
+                <path d="M3.8 16.5c0-3.4 2.8-5.7 6.2-5.7s6.2 2.3 6.2 5.7" stroke="#575450" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            <span>аккаунт</span>
+        </button>
+        <button class="user-blob__item" type="button">
+            <svg class="user-blob__icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 2l1.9 5.6 5.9.1-4.7 3.5 1.7 5.7L10 14.9 5.2 17l1.7-5.7-4.7-3.5 5.9-.1L10 2z" stroke="#575450" stroke-width="1.3" stroke-linejoin="round"/>
+            </svg>
+            <span>тариф</span>
+        </button>
+        <button class="user-blob__item" type="button">
+            <svg class="user-blob__icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="10" cy="10" r="2.6" stroke="#575450" stroke-width="1.4"/>
+                <path d="M10 1.6v2.6M10 15.8v2.6M3.6 10H1m18 0h-2.6M5 5l1.8 1.8M13.2 13.2 15 15M15 5l-1.8 1.8M6.8 13.2 5 15" stroke="#575450" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            <span>настройки</span>
+        </button>
+        <a class="user-blob__item" href="/logout/">
+            <svg class="user-blob__icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 4H5v12h7M9 10h8m0 0-3-3m3 3-3 3" stroke="#575450" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>выйти</span>
+        </a>
+    </nav>
+</div>
+<section class="chat">
+    <div class="welcome-text">
+        <span>Привет, {{ name }}</span><span>Что выберем сегодня?</span>
+    </div>
+    <div class="user-field">
+        <form id="chatForm" method="POST" action="">
+            {% csrf_token %}
+            <div class="field-wrapper">
+                <textarea id="auto-field" name="message" 
+                class="field" rows="1" 
+                placeholder="Напишите в чем заключается ваш выбор..." 
+                required></textarea>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; height: 37px;">
+                <div class="custom-select" id="customSelect">
+                    <div class="custom-select__trigger">
+                        <span class="custom-select__value">авто</span>
+                        <svg style="padding: 4px 0 0 0" 
+                        class="custom-select__arrow" width="12" height="8" 
+                        viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1 1L6 6L11 1" stroke="#575450" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="custom-select__dropdown">
+                        <div class="custom-select__option" data-value="auto">авто</div>
+                        <div class="custom-select__option" data-value="binary">бинарный выбор</div>
+                        <div class="custom-select__option" data-value="cold_reason">холодный разум</div>
+                        <div class="custom-select__option" data-value="matrix">умная матрица</div>
+                        <div class="custom-select__option" data-value="devils_advocate">адвокат дьявола</div>
+                    </div>
+                </div>
+                <input type="hidden" id="modeInput" name="mode" value="auto">
+                <button type="submit" class="btn-snd" id="submitBtn">
+                    <svg style="padding: 0 0 0 3px;" width="19" height="17" viewBox="0 0 19 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M18.1127 7.15689L0.151049 0.941592L5.36948 8.42611L1.38807 16.513L18.1127 7.15689Z" fill="#575450"/>
+                    </svg>
+                </button>
+            </div>
+        </form>
+    </div>
+    
+    <!-- Шаги сессии (варианты → анализ → вердикт) + кнопка «назад» -->
+    <div class="session" style="display: none;"></div>
+
+    <!-- Контейнер для сообщений о загрузке -->
+    <div id="messagesContainer" class="messages-container"></div>
+</section>
+
+<!-- Кнопка нового чата (фикс. снизу справа) -->
+<button class="new-chat" id="newChatBtn" type="button">
+    <svg class="new-chat__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 20.5l1.4-5.2A8.5 8.5 0 1 1 21 11.5z" stroke="#575450" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M12 8.5v6M9 11.5h6" stroke="#575450" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+    <span>Создать чат</span>
+</button>
+<script type="module" src="{% static 'chat/js/main.js' %}"></script>
+</body>
+</html>

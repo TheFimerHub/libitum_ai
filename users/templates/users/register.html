@@ -1,0 +1,63 @@
+{% load static %}
+{% load sass_tags %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{% sass_src 'chat/css/style.scss' %}">
+    <title>Регистрация — Libitum</title>
+</head>
+<body>
+<header class="header">
+    <div class="header__left"></div>
+    <div class="header__center">
+        <a href="/" class="logo">libitum.ai</a>
+    </div>
+    <div class="header__right"></div>
+</header>
+
+<section class="auth">
+    <form class="auth__card" method="POST" action="">
+        {% csrf_token %}
+        <h1 class="auth__title">Регистрация</h1>
+
+        {% if form.non_field_errors %}
+            <div class="auth__errors">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <label class="auth__field">
+            <span class="auth__label">Почта</span>
+            <input class="auth__input" type="email" name="email" value="{{ form.email.value|default:'' }}" required>
+            {% for e in form.email.errors %}<span class="auth__error">{{ e }}</span>{% endfor %}
+        </label>
+
+        <label class="auth__field">
+            <span class="auth__label">Имя пользователя</span>
+            <input class="auth__input" type="text" name="username" value="{{ form.username.value|default:'' }}" required>
+            {% for e in form.username.errors %}<span class="auth__error">{{ e }}</span>{% endfor %}
+        </label>
+
+        <label class="auth__field">
+            <span class="auth__label">Имя</span>
+            <input class="auth__input" type="text" name="first_name" value="{{ form.first_name.value|default:'' }}" required>
+            {% for e in form.first_name.errors %}<span class="auth__error">{{ e }}</span>{% endfor %}
+        </label>
+
+        <label class="auth__field">
+            <span class="auth__label">Пароль</span>
+            <input class="auth__input" type="password" name="password1" required>
+            {% for e in form.password1.errors %}<span class="auth__error">{{ e }}</span>{% endfor %}
+        </label>
+
+        <label class="auth__field">
+            <span class="auth__label">Повторите пароль</span>
+            <input class="auth__input" type="password" name="password2" required>
+            {% for e in form.password2.errors %}<span class="auth__error">{{ e }}</span>{% endfor %}
+        </label>
+
+        <button class="auth__submit" type="submit">Создать аккаунт</button>
+        <p class="auth__alt">Уже есть аккаунт? <a href="/login/">Войти</a></p>
+    </form>
+</section>
+</body>
+</html>

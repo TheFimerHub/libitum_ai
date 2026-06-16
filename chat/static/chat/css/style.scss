@@ -1,0 +1,1834 @@
+$Y1: #FFE9D0; // теплый акцент
+$Y2: #F2E7DC; // основной фон страницы
+$D1: #BFBFBF; // разделители и границы
+$D2: #575450; // основной цвет текста
+
+$block-width: 672px; // общая ширина блоков, сообщений и панелей
+
+@property --angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+body {
+    background-color: $Y2;
+    margin: 0px;
+}
+
+;
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+
+    background-color: $Y2;
+    box-shadow: 0 3px 20.9px 0 rgba(0, 0, 0, 0.10);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 32px;
+
+    font-family: SF Pro Text;
+    font-size: 16px;
+    text-decoration: none;
+    color: #575450;
+
+
+    &__left {
+        display: flex;
+        algin-items: center;
+        width: 100%;
+        gap: 16px;
+    }
+
+    ;
+
+    &__center {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    ;
+
+    &__right {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: right;
+        gap: 20px;
+    }
+
+    ;
+
+    &__avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        background: none;
+        border: none;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+
+        &:hover { transform: scale(1.05); }
+
+        svg { width: 100%; height: 100%; display: block; }
+    }
+}
+
+.user-blob {
+    position: fixed;
+    top: 70px;
+    right: 32px;
+    z-index: 210;
+    width: 182px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+
+    background: $D1;
+    border: 1px solid $D1;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    animation: fadeIn 0.15s ease;
+
+    &[hidden] { display: none; }
+
+    &__head {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        padding: 10px;
+        background: $Y1;
+    }
+
+    &__id {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    &__name {
+        color: $D2;
+        font-family: jsMath-cmr10;
+        font-size: 16px;
+    }
+
+    &__plan {
+        align-self: flex-start;
+        padding: 3px 12px;
+        background: $Y1;
+        border: 0.6px solid $D2;
+        border-radius: 5px;
+        color: $D2;
+        font-family: Charter;
+        font-size: 11px;
+    }
+
+    &__avatar {
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+
+        svg { width: 100%; height: 100%; display: block; }
+    }
+
+    &__menu {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+    }
+
+    &__item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 8px 20px;
+        background: $Y2;
+        border: none;
+        cursor: pointer;
+        text-align: left;
+        text-decoration: none;
+
+        color: $D2;
+        font-family: Charter;
+        font-size: 18px;
+
+        transition: background 0.15s ease;
+
+        &:hover { background: darken($Y2, 5%); }
+    }
+
+    &__icon {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+    }
+}
+
+.auth {
+    min-height: calc(100vh - 63px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    box-sizing: border-box;
+
+    &__card {
+        width: 100%;
+        max-width: 380px;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding: 32px;
+        background: #FFF;
+        border: 1px solid $D1;
+        border-radius: 20px;
+    }
+
+    &__title {
+        margin: 0 0 8px;
+        color: $D2;
+        font-family: Charter;
+        font-size: 28px;
+        font-weight: 400;
+    }
+
+    &__field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    &__label {
+        color: $D2;
+        font-family: "SF Pro Text";
+        font-size: 14px;
+        opacity: 0.7;
+    }
+
+    &__input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px 14px;
+        border: 1px solid $D1;
+        border-radius: 8px;
+        background: #FFF;
+        outline: none;
+        color: $D2;
+        font-family: "SF Pro Text";
+        font-size: 16px;
+        transition: box-shadow 0.2s ease, border-color 0.2s ease;
+
+        &:focus {
+            border-color: #2FACE2;
+            box-shadow: 0 0 0 2px rgba(#2FACE2, 0.3);
+        }
+    }
+
+    &__submit {
+        margin-top: 8px;
+        padding: 12px;
+        background: $Y1;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        color: $D2;
+        font-family: Charter;
+        font-size: 18px;
+        transition: background 0.2s ease;
+
+        &:hover { background: darken($Y1, 5%); }
+    }
+
+    &__alt {
+        margin: 4px 0 0;
+        text-align: center;
+        color: $D2;
+        font-family: "SF Pro Text";
+        font-size: 14px;
+
+        a { color: #2FACE2; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    }
+
+    &__errors {
+        padding: 10px 14px;
+        background: #FFE5E5;
+        border: 1px solid #FF6B6B;
+        border-radius: 8px;
+        color: #D32F2F;
+        font-family: "SF Pro Text";
+        font-size: 14px;
+    }
+
+    &__error {
+        color: #D32F2F;
+        font-family: "SF Pro Text";
+        font-size: 13px;
+    }
+}
+
+.balance {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.icon-coin {
+    margin-top: 3px;
+}
+
+.logo {
+    font-family: jsMath-cmr10;
+    font-size: 24px;
+    text-decoration: none;
+    color: #575450;
+}
+
+.chat {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+    padding: 32px 0;
+    box-sizing: border-box;
+}
+
+.welcome-text {
+    display: flex;
+    flex-direction: column;
+
+    background: linear-gradient(180deg, #575450 0%, #F2E7DC 129.82%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    text-align: center;
+    font-family: Charter;
+    font-size: 46.487px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: normal;
+
+}
+
+.user-field {
+    display: flex;
+    box-sizing: border-box;
+    max-width: $block-width;
+    width: 100%;
+    padding: 24px 32px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+
+    border-radius: 20px;
+    border: 1px solid $D1;
+    background: #FFF;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+
+    form {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    &.loading {
+        opacity: 0.5;
+        pointer-events: none;
+    }
+}
+
+.choices-field {
+    display: flex;
+    box-sizing: border-box;
+    max-width: $block-width;
+    width: 100%;
+    padding: 24px 32px;
+    flex-direction: column;
+    align-items: left;
+    gap: 24px;
+
+    border-radius: 20px;
+    border: 1px solid $D1;
+    background: #FFF;
+    animation: fadeIn 0.5s ease;
+
+    &__title {
+        color: $D2;
+        font-family: "SF Pro Text";
+        font-size: 16px;
+        font-weight: 400;
+    }
+
+    &__options {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        flex-wrap: wrap;
+        justify-content: left;
+    }
+
+    &__option {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: $D2;
+        font-family: "SF Pro Text";
+        font-size: 16px;
+        font-weight: 400;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        svg {
+            flex-shrink: 0;
+        }
+
+        span {
+            outline: none;
+
+            &.editable {
+                padding: 4px 8px;
+                border-radius: 4px;
+                background: rgba($Y1, 0.5);
+                cursor: text;
+
+                &:focus {
+                    background: $Y1;
+                    box-shadow: 0 0 0 2px rgba(#2FACE2, 0.3);
+                }
+            }
+        }
+
+        &.draggable {
+            cursor: move;
+
+            &:hover {
+                background: rgba($D1, 0.1);
+                padding: 8px;
+                margin: -8px;
+                border-radius: 8px;
+            }
+        }
+
+        &.dragging {
+            opacity: 0.5;
+        }
+
+        &:hover {
+            transform: scale(1.05);
+        }
+    }
+
+    &__or {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        color: #FF9200;
+        font-family: Charter;
+        font-size: 14px;
+        font-weight: 700;
+        text-transform: uppercase;
+
+        svg {
+            position: absolute;
+            width: 63px;
+            height: 36px;
+            z-index: 0;
+        }
+
+        span {
+            position: relative;
+            z-index: 1;
+        }
+
+        &:hover {
+            transform: scale(1.05);
+        }
+    }
+
+    &__footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        margin-top: 8px;
+    }
+
+    &__info {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    &__icon {
+        flex-shrink: 0;
+    }
+
+    &__label {
+        color: $D2;
+        font-family: "SF Pro Text";
+        font-size: 16px;
+        font-weight: 400;
+        opacity: 0.7;
+    }
+
+    &__edit {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        &:hover {
+            span {
+                color: $D1;
+            }
+
+            svg path {
+                stroke: $D1;
+            }
+        }
+
+        svg {
+            flex-shrink: 0;
+
+            path {
+                transition: stroke 0.2s ease;
+            }
+        }
+
+        span {
+            color: $D2;
+            font-family: Charter;
+            font-size: 16px;
+            font-weight: 400;
+            transition: color 0.2s ease;
+        }
+    }
+}
+
+.context-field {
+    display: flex;
+    box-sizing: border-box;
+    max-width: $block-width;
+    width: 100%;
+    padding: 24px 32px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+
+    border-radius: 20px;
+    border: 1px solid $D1;
+    background: #FFF;
+    animation: fadeIn 0.5s ease;
+
+    &__title {
+        color: $D2;
+        font-family: "SF Pro Text";
+        font-size: 16px;
+        font-weight: 400;
+    }
+
+    &__items {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+    }
+
+    &__item {
+        width: fit-content;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 16px;
+        background: $Y1;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+
+        &:hover {
+            background: darken($Y1, 5%);
+        }
+
+        span {
+            flex: 1;
+            color: $D2;
+            font-family: "SF Pro Text";
+            font-size: 14px;
+            font-weight: 400;
+            outline: none;
+            cursor: text;
+
+            &[contenteditable="true"] {
+                background: rgba(#FFF, 0.5);
+                padding: 4px 8px;
+                border-radius: 4px;
+                box-shadow: 0 0 0 2px rgba(#2FACE2, 0.3);
+            }
+        }
+    }
+
+    &__remove {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        border-radius: 4px;
+        transition: all 0.2s ease;
+        flex-shrink: 0;
+
+        &:hover {
+            background: rgba($D1, 0.2);
+
+            svg path {
+                stroke: #FF4D8E;
+            }
+        }
+
+        svg {
+            flex-shrink: 0;
+        }
+    }
+
+    &__add {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        background: #F2E7DC;
+        border: 1px solid $D1;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        width: fit-content;
+        justify-content: center;
+
+        &:hover {
+            background: rgba($Y1, 0.3);
+            border-color: darken($D1, 10%);
+        }
+
+        svg {
+            flex-shrink: 0;
+        }
+
+        span {
+            color: $D2;
+            font-family: "SF Pro Text";
+            font-size: 14px;
+            font-weight: 400;
+        }
+    }
+
+    &__analyze {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 52px;
+        background: #FFF;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        width: fit-content;
+        position: relative;
+
+        --border-size: 1px;
+        --angle: 0deg;
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 8px;
+            padding: var(--border-size);
+            background: conic-gradient(from var(--angle),
+                    transparent 0deg 60deg,
+                    #FF9200 60deg 120deg,
+                    #FFC272 120deg 180deg,
+                    #FF9200 180deg 240deg,
+                    transparent 240deg 360deg);
+            -webkit-mask:
+                linear-gradient(#fff 0 0) content-box,
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask:
+                linear-gradient(#fff 0 0) content-box,
+                linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            animation: borderRotate 3s linear infinite;
+            pointer-events: none;
+        }
+
+        &:hover {
+            transform: scale(1.02);
+        }
+
+        span {
+            color: $D2;
+            font-family: Charter;
+            font-size: 18px;
+            font-weight: 400;
+            position: relative;
+            z-index: 1;
+        }
+    }
+}
+
+.field {
+    resize: vertical;
+    border: none;
+    /* убирает основную линию */
+    outline: none;
+    /* убирает рамку при фокусировке */
+    width: 100%;
+
+    color: $D2;
+    font-family: "SF Pro Text";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+
+    resize: none;
+    /* Убираем стандартный маркер изменения размера */
+    overflow: hidden;
+    /* Скрываем полосы прокрутки */
+}
+
+.field-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.custom-select {
+    position: relative;
+    display: inline-flex;
+    width: auto;
+    min-width: 0;
+    user-select: none;
+    cursor: pointer;
+
+    &__trigger {
+        display: flex;
+        padding: 6px 20px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+
+        border-radius: 8px;
+        background: $Y1;
+
+        color: $D2;
+        font-family: Charter;
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        &:hover {
+            background: darken($Y1, 5%);
+        }
+    }
+
+    &__value {
+        white-space: nowrap;
+    }
+
+    &__arrow {
+        transition: transform 0.2s ease;
+        flex-shrink: 0;
+    }
+
+    &__dropdown {
+        position: absolute;
+        top: calc(100% + 4px);
+        left: 0;
+        min-width: 100%;
+        width: max-content;
+
+        background: #FFF;
+        border-radius: 8px;
+        border: 1px solid $D1;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: all 0.2s ease;
+
+        z-index: 100;
+        overflow: hidden;
+    }
+
+    &__option {
+        padding: 10px 20px;
+        color: $D2;
+        font-family: Charter;
+        font-size: 18px;
+        cursor: pointer;
+        transition: background 0.15s ease;
+        white-space: nowrap;
+
+        &:hover {
+            background: $Y1;
+        }
+
+        &:not(:last-child) {
+            border-bottom: 1px solid lighten($D1, 10%);
+        }
+    }
+
+    &.open {
+        .custom-select__dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .custom-select__arrow {
+            transform: rotate(180deg);
+        }
+    }
+}
+
+.btn-snd {
+    display: flex;
+    width: 36px;
+    height: 36px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+
+    border-radius: 44px;
+    background: $Y1;
+    border: none;
+    transition: all 0.2s ease;
+
+    &:hover:not(:disabled) {
+        background: darken($Y1, 5%);
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}
+
+.messages-container {
+    width: 100%;
+    max-width: $block-width;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    &:empty {
+        display: none;
+    }
+}
+
+.message {
+    width: 100%;
+    padding: 16px 24px;
+    border-radius: 20px;
+    font-family: "SF Pro Text";
+    font-size: 16px;
+    line-height: 1.5;
+    animation: fadeIn 0.3s ease;
+    box-sizing: border-box;
+
+    &--loading {
+        padding: 24px 32px;
+        background: $Y1;
+        color: $D2;
+        font-style: italic;
+        position: relative;
+        border-radius: 20px;
+
+        --border-size: 1px;
+        --angle: 0deg;
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            padding: var(--border-size);
+            background: conic-gradient(from var(--angle),
+                    transparent 0deg 60deg,
+                    #FF9200 60deg 120deg,
+                    #FFC272 120deg 180deg,
+                    #FF9200 180deg 240deg,
+                    transparent 240deg 360deg);
+            -webkit-mask:
+                linear-gradient(#fff 0 0) content-box,
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask:
+                linear-gradient(#fff 0 0) content-box,
+                linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            animation: borderRotate 3s linear infinite;
+            pointer-events: none;
+        }
+
+        &::after {
+            content: '';
+            animation: dots 1.5s steps(4, end) infinite;
+            position: relative;
+            z-index: 1;
+        }
+    }
+
+    &--assistant {
+        background: #FFF;
+        border: 1px solid $D1;
+        color: $D2;
+    }
+
+    &--error {
+        background: #FFE5E5;
+        border: 1px solid #FF6B6B;
+        color: #D32F2F;
+    }
+
+    &--suggest {
+        background: #FFF;
+        border: 1px solid $D1;
+        color: $D2;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    &__action {
+        padding: 8px 16px;
+        background: $Y1;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        color: $D2;
+        font-family: Charter;
+        font-size: 16px;
+        transition: background 0.2s ease;
+
+        &:hover { background: darken($Y1, 5%); }
+    }
+}
+
+.analysis-field {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: $block-width;
+    animation: fadeIn 0.5s ease;
+
+    &__panel {
+        width: 100%;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        padding: 24px 32px;
+        background: #FFF;
+        border: 1px solid $D1;
+        border-radius: 20px;
+    }
+
+    &__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    &__title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: $D2;
+        font-family: "SF Pro Text";
+        font-size: 16px;
+        font-weight: 400;
+
+        svg {
+            flex-shrink: 0;
+        }
+    }
+
+    &__collapse {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: all 0.2s ease;
+
+        svg {
+            flex-shrink: 0;
+            transition: transform 0.2s ease;
+
+            path {
+                transition: stroke 0.2s ease;
+            }
+        }
+
+        span {
+            color: $D2;
+            font-family: Charter;
+            font-size: 16px;
+            font-weight: 400;
+            transition: color 0.2s ease;
+        }
+
+        &:hover {
+            span {
+                color: $D1;
+            }
+
+            svg path {
+                stroke: $D1;
+            }
+        }
+    }
+
+    &__sections {
+        display: flex;
+        flex-direction: row;
+        gap: 16px;
+    }
+
+    &__panel--collapsed {
+        .analysis-field__sections {
+            display: none;
+        }
+
+        .analysis-field__collapse svg {
+            transform: rotate(180deg);
+        }
+    }
+
+    &__section {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        &--cons {
+            align-items: flex-end;
+
+            .analysis-field__items {
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .analysis-field__item {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+    }
+
+    &__section-label {
+        display: flex;
+        width: 88px;
+        padding: 8px 16px;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+
+        font-family: "SF Pro Text";
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        border-radius: 16px;
+
+        &--pros {
+            background: #D2FFBF;
+            color: #579E38;
+        }
+
+        &--cons {
+            background: #FFBFC0;
+            color: #F25555;
+        }
+    }
+
+    &__items {
+        margin-top: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    &__item {
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px 16px;
+        background: #ffffff;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+        border: 1px solid #BFBFBF;
+
+
+        &:hover {
+            background: darken($Y1, 5%);
+        }
+
+        span {
+            flex: 1;
+            color: rgba(0, 0, 0, 0.60);
+            font-family: "SF Pro Text";
+            font-size: 14px;
+            font-weight: 400;
+            outline: none;
+            cursor: text;
+            word-break: break-word;
+
+            &[contenteditable="true"] {
+                background: rgba(#FFF, 0.5);
+                padding: 2px 6px;
+                border-radius: 4px;
+                box-shadow: 0 0 0 2px rgba(#2FACE2, 0.3);
+            }
+
+            &:empty::before {
+                content: 'Введите текст…';
+                color: $D1;
+                font-style: italic;
+            }
+
+            .analysis-field__item-key {
+                &--pros {
+                    color: #579E38;
+                }
+
+                &--cons {
+                    color: #F25555;
+                }
+            }
+        }
+    }
+
+    &__remove {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        border-radius: 4px;
+        flex-shrink: 0;
+        transition: all 0.2s ease;
+
+        &:hover {
+            background: rgba($D1, 0.2);
+
+            svg path {
+                stroke: #FF4D8E;
+            }
+        }
+    }
+
+    &__add {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 16px;
+        background: #F2E7DC;
+        border: 1px solid $D1;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        width: fit-content;
+
+        &:hover {
+            background: rgba($Y1, 0.3);
+            border-color: darken($D1, 10%);
+        }
+
+        span {
+            color: $D2;
+            font-family: "SF Pro Text";
+            font-size: 16px;
+            font-weight: 400;
+        }
+    }
+}
+
+.verdict-field {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: $block-width;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 40px 32px;
+
+    background: #FFF;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 20px;
+    animation: fadeIn 0.5s ease;
+
+    &__head {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        width: 100%;
+    }
+
+    &__label {
+        color: #000;
+        font-family: "SF Pro Text";
+        font-size: 16px;
+        font-weight: 400;
+    }
+
+    &__summary {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    &__variant {
+        display: flex;
+        align-items: center;
+        gap: 19px;
+    }
+
+    &__variant-title {
+        color: #000;
+        font-family: Charter;
+        font-size: 38px;
+        font-weight: 400;
+        line-height: normal;
+    }
+
+    &__badge {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 47px;
+        height: 47px;
+        border-radius: 50%;
+        font-family: "SF Pro Text";
+        font-size: 22px;
+        font-weight: 400;
+
+        &--1 {
+            background: #D0F1FF;
+            border: 2px solid #2FACE2;
+            color: #2FACE2;
+        }
+
+        &--2 {
+            background: #FFC5DA;
+            border: 2px solid #FF4D8E;
+            color: #FF4D8E;
+        }
+    }
+
+    &__choices {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        flex-wrap: wrap;
+    }
+
+    &__choice {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+
+        svg {
+            flex-shrink: 0;
+        }
+
+        span {
+            color: $D2;
+            font-family: "SF Pro Text";
+            font-size: 14px;
+            font-weight: 400;
+        }
+    }
+
+    &__or {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+
+        color: #FF9200;
+        font-family: Charter;
+        font-size: 18px;
+        font-weight: 400;
+
+        svg {
+            position: absolute;
+            z-index: 0;
+        }
+
+        span {
+            position: relative;
+            z-index: 1;
+        }
+    }
+
+    &__conclusion {
+        color: $D2;
+        font-family: "SF Pro Text";
+        font-size: 16px;
+        font-weight: 400;
+    }
+
+    &__why {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        width: 100%;
+    }
+
+    &__subtitle {
+        color: #000;
+        font-family: "SF Pro Text";
+        font-size: 16px;
+        font-weight: 400;
+    }
+
+    &__why-text {
+        color: $D2;
+        font-family: "SF Pro Text";
+        font-size: 14px;
+        font-weight: 400;
+        line-height: normal;
+        word-break: break-word;
+
+        p {
+            margin: 0;
+        }
+
+        p+p {
+            margin-top: 14px;
+        }
+    }
+
+    &__advice {
+        box-sizing: border-box;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 24px;
+        border: 1px solid rgba(0, 0, 0, 0.3);
+        border-radius: 10px;
+    }
+
+    &__advice-title {
+        color: #000;
+        font-family: "SF Pro Text";
+        font-size: 16px;
+        font-weight: 400;
+    }
+
+    &__advice-text {
+        color: $D2;
+        font-family: "SF Pro Text";
+        font-size: 14px;
+        font-weight: 400;
+        line-height: normal;
+        word-break: break-word;
+    }
+
+    &__footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    &__bookmark {
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+    }
+
+    &__report {
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: rgba(87, 84, 80, 0.7);
+        font-family: Charter;
+        font-size: 16px;
+        font-weight: 400;
+        transition: color 0.2s ease;
+
+        &:hover {
+            color: $D2;
+        }
+    }
+}
+
+.session {
+    position: relative;
+    width: 100%;
+    max-width: $block-width;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+
+    &__back {
+        position: absolute;
+        left: -48px;
+        top: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        background: #FFF;
+        border: 1px solid $D1;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        &:hover {
+            background: $Y2;
+            transform: translateX(-2px);
+        }
+
+        svg { display: block; }
+    }
+}
+
+// Dim the already-entered blocks while a step is loading
+.chat.is-loading {
+    .user-field,
+    .session {
+        opacity: 0.5;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+    }
+}
+
+// Locked (read-only) steps — only the active step stays editable
+.choices-field.is-locked .choices-field__edit { display: none; }
+
+.context-field.is-locked {
+    .context-field__add,
+    .context-field__remove { display: none; }
+
+    .context-field__item span { cursor: default; }
+}
+
+.analysis-field.is-locked {
+    .analysis-field__add,
+    .analysis-field__remove { display: none; }
+
+    .analysis-field__item span {
+        cursor: default;
+        pointer-events: none;
+
+        &:empty::before { content: none; }
+    }
+}
+
+.history {
+    position: fixed;
+    left: 0;
+    top: 62px;
+    bottom: 0;
+    z-index: 150;
+    width: 48px;
+    box-sizing: border-box;
+    overflow: hidden;
+    border-right: 1px solid $D1;
+    box-shadow: 2px 0 12px rgba(0, 0, 0, 0.04);
+    transition: width 0.25s ease;
+
+    &:hover { width: 280px; }
+
+    // ---- collapsed rail (two vertical labels) ----
+    &__rail {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        transition: opacity 0.15s ease;
+    }
+
+    &:hover &__rail { opacity: 0; }
+
+    &__rail-zone {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding: 18px 0;
+
+        &--history { flex: 1; background: $Y2; }
+        &--fav { background: $Y1; padding-bottom: 28px; }
+    }
+
+    &__rail-icon { display: flex; opacity: 0.8; }
+
+    &__rail-label {
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        color: rgba($D2, 0.6);
+        font-family: "SF Pro Text";
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    // ---- expanded panel ----
+    &__panel {
+        position: absolute;
+        inset: 0;
+        width: 280px;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        background: $Y2;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.2s ease;
+    }
+
+    &:hover &__panel { opacity: 1; visibility: visible; }
+
+    &--fav &__panel { background: $Y1; }
+
+    &__head {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 20px 16px 12px;
+        color: $D2;
+        font-family: "SF Pro Text";
+        font-size: 16px;
+
+        .history__head-icon { display: flex; }
+    }
+
+    &__list {
+        flex: 1;
+        overflow-y: auto;
+    }
+
+    &__empty {
+        padding: 12px 16px;
+        color: rgba($D2, 0.5);
+        font-family: "SF Pro Text";
+        font-size: 14px;
+        font-style: italic;
+    }
+
+    &__item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 40px;
+        box-sizing: border-box;
+        padding: 6px 12px;
+        border-bottom: 1px solid $D1;
+        transition: background 0.15s ease;
+
+        &:hover { background: rgba(#FFF, 0.4); }
+    }
+
+    &__fav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        flex-shrink: 0;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        opacity: 0;
+        transition: opacity 0.15s ease;
+    }
+
+    &__item.is-fav &__fav { opacity: 1; }
+    &__item:hover &__fav { opacity: 1; }
+
+    &__item-title {
+        flex: 1;
+        min-width: 0;
+        text-align: left;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        color: $D2;
+        font-family: Charter;
+        font-size: 14px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    &__rename {
+        flex: 1;
+        min-width: 0;
+        padding: 2px 8px;
+        border: 1px solid #2FACE2;
+        border-radius: 6px;
+        outline: none;
+        color: $D2;
+        font-family: Charter;
+        font-size: 14px;
+    }
+
+    &__item-actions {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        flex-shrink: 0;
+        opacity: 0;
+        transition: opacity 0.15s ease;
+    }
+
+    &__item:hover &__item-actions { opacity: 1; }
+
+    &__action {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        background: none;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background 0.15s ease;
+
+        &:hover { background: rgba($D1, 0.3); }
+
+        &--danger:hover svg path { stroke: #F25555; }
+    }
+
+    // ---- switch button (to the other list) ----
+    &__switch {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        box-sizing: border-box;
+        height: 48px;
+        border: none;
+        border-top: 1px solid $D1;
+        cursor: pointer;
+        background: $Y1;
+        color: $D2;
+        font-family: Charter;
+        font-size: 16px;
+        transition: background 0.15s ease;
+
+        .history__switch-icon { display: flex; }
+
+        &:hover { background: darken($Y1, 4%); }
+    }
+
+    &--fav &__switch {
+        background: $Y2;
+        &:hover { background: darken($Y2, 4%); }
+    }
+}
+
+.quadrants-field {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: $block-width;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px 32px;
+
+    background: #FFF;
+    border: 1px solid $D1;
+    border-radius: 20px;
+    animation: fadeIn 0.5s ease;
+
+    &__title {
+        color: $D2;
+        font-family: "SF Pro Text";
+        font-size: 16px;
+        font-weight: 400;
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+
+    &__cell {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    &__label {
+        color: $D2;
+        font-family: "SF Pro Text";
+        font-size: 14px;
+        opacity: 0.7;
+    }
+
+    &__area {
+        width: 100%;
+        box-sizing: border-box;
+        resize: none;
+        overflow: hidden;
+        min-height: 64px;
+        padding: 10px 14px;
+        border: 1px solid $D1;
+        border-radius: 8px;
+        background: #FFF;
+        outline: none;
+        color: $D2;
+        font-family: "SF Pro Text";
+        font-size: 14px;
+        line-height: 1.4;
+        transition: box-shadow 0.2s ease, border-color 0.2s ease;
+
+        &:focus {
+            border-color: #2FACE2;
+            box-shadow: 0 0 0 2px rgba(#2FACE2, 0.3);
+        }
+    }
+
+    &.is-locked &__area {
+        border-color: transparent;
+        padding: 10px 0;
+        background: transparent;
+        cursor: default;
+    }
+}
+
+@media (max-width: 560px) {
+    .quadrants-field__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.new-chat {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 160;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+
+    background: #FFF;
+    border: 1px solid $D1;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+
+    color: $D2;
+    font-family: Charter;
+    font-size: 16px;
+    transition: background 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+        background: $Y1;
+        transform: translateY(-1px);
+    }
+
+    &__icon { display: flex; }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes dots {
+
+    0%,
+    20% {
+        content: '';
+    }
+
+    40% {
+        content: '.';
+    }
+
+    60% {
+        content: '..';
+    }
+
+    80%,
+    100% {
+        content: '...';
+    }
+}
+
+@keyframes borderRotate {
+    to {
+        --angle: 360deg;
+    }
+}
